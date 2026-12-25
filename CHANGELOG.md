@@ -5,7 +5,12 @@ All notable changes to `dev.stxt:stxt-pdf` are documented in this file, newest f
 The format follows [Keep a Changelog](http://keepachangelog.com/). While the version starts with `0.`, the names of the
 `dev.stxt.pdf` namespace and the Java API may change between minor versions.
 
-## [Unreleased]
+## [0.20.1] - 2026-12-25
+
+Fixes: the drop cap of a `Paragraph`, a drawn marker that does not fit in the indent of its list, the URL of a link
+with characters outside ASCII, and two messages. **From 0.20.0**: the pages of a document with `Drop cap` change, and
+those of no other document that was valid. The names of the `dev.stxt.pdf` namespace do not change, and the Java API
+has one more method, `Links.ascii(String)`.
 
 ### Fixed
 
@@ -23,7 +28,7 @@ The format follows [Keep a Changelog](http://keepachangelog.com/). While the ver
   written in the PDF in ASCII, with each of them as the bytes of its UTF-8 form (`env%C3%ADos`), which is what PDF
   asks of the address of a link. Until now they were written as single bytes of PDFDocEncoding. What a screen reader
   says of the link does not change, and neither does a URL that was already ASCII. "Target" in the reference of
-  links.
+  links. In the Java API, `Links.ascii(String)`.
 - A link to a host with characters outside ASCII (`https://españa.example`) was already `LINK_SCHEME`, with a message
   that said it had no host. The message now says that the host is written in its ASCII form (`xn--...`).
 
